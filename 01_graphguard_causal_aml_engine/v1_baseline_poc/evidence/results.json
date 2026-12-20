@@ -1,0 +1,432 @@
+{
+  "data": "fully synthetic, no external transaction data",
+  "software": {
+    "python": "3.11.9",
+    "numpy": "2.3.4",
+    "scikit-learn": "1.7.2",
+    "machine": "arm64"
+  },
+  "latency_limit": "not a deployment SLA",
+  "runs": [
+    {
+      "seed": 21,
+      "n": 24000,
+      "splits": {
+        "train": {
+          "n": 16800,
+          "frauds": 413,
+          "prevalence": 0.024583333333333332
+        },
+        "validation": {
+          "n": 3600,
+          "frauds": 85,
+          "prevalence": 0.02361111111111111
+        },
+        "test": {
+          "n": 3600,
+          "frauds": 101,
+          "prevalence": 0.028055555555555556
+        }
+      },
+      "models": {
+        "logistic_tabular": {
+          "test_ap": 0.06566866784049631,
+          "threshold_validation": 0.08386855763911392,
+          "validation_fpr": 0.00995732574679943,
+          "test": {
+            "recall": 0.04950495049504951,
+            "fpr": 0.010288653901114605,
+            "precision": 0.12195121951219512,
+            "tp": 5,
+            "fp": 36,
+            "tn": 3463,
+            "fn": 96
+          }
+        },
+        "hgb_tabular": {
+          "test_ap": 0.05404979478151232,
+          "threshold_validation": 0.08931769636199503,
+          "validation_fpr": 0.009672830725462305,
+          "test": {
+            "recall": 0.09900990099009901,
+            "fpr": 0.020863103743926838,
+            "precision": 0.12048192771084337,
+            "tp": 10,
+            "fp": 73,
+            "tn": 3426,
+            "fn": 91
+          }
+        },
+        "logistic_graph": {
+          "test_ap": 0.08539922009406091,
+          "threshold_validation": 0.12535828883258862,
+          "validation_fpr": 0.00995732574679943,
+          "test": {
+            "recall": 0.10891089108910891,
+            "fpr": 0.015718776793369534,
+            "precision": 0.16666666666666666,
+            "tp": 11,
+            "fp": 55,
+            "tn": 3444,
+            "fn": 90
+          }
+        },
+        "hgb_graph": {
+          "test_ap": 0.06981514197911554,
+          "threshold_validation": 0.12266497128091824,
+          "validation_fpr": 0.00995732574679943,
+          "test": {
+            "recall": 0.06930693069306931,
+            "fpr": 0.012860817376393255,
+            "precision": 0.1346153846153846,
+            "tp": 7,
+            "fp": 45,
+            "tn": 3454,
+            "fn": 94
+          }
+        },
+        "hgb_graph_no_device": {
+          "test_ap": 0.04752001882163155,
+          "threshold_validation": 0.07708408801633698,
+          "validation_fpr": 0.00995732574679943,
+          "test": {
+            "recall": 0.009900990099009901,
+            "fpr": 0.004572735067162046,
+            "precision": 0.058823529411764705,
+            "tp": 1,
+            "fp": 16,
+            "tn": 3483,
+            "fn": 100
+          }
+        }
+      },
+      "latency": {
+        "observations": 400,
+        "p50_ms": 0.285333,
+        "p95_ms": 0.31041605,
+        "p99_ms": 0.35429283,
+        "boundary": "local graph snapshot + one model score + one history update; excludes network, I/O, XAI"
+      },
+      "explanation": {
+        "row": 20651,
+        "score": 0.1936507378612961,
+        "score_device_history_zeroed": 0.027214881266937968,
+        "prior_device_count": 58,
+        "prior_device_distinct_cards": 52,
+        "caveat": "one example, feature perturbation; not causal or GNNExplainer"
+      }
+    },
+    {
+      "seed": 42,
+      "n": 24000,
+      "splits": {
+        "train": {
+          "n": 16800,
+          "frauds": 436,
+          "prevalence": 0.025952380952380952
+        },
+        "validation": {
+          "n": 3600,
+          "frauds": 85,
+          "prevalence": 0.02361111111111111
+        },
+        "test": {
+          "n": 3600,
+          "frauds": 106,
+          "prevalence": 0.029444444444444443
+        }
+      },
+      "models": {
+        "logistic_tabular": {
+          "test_ap": 0.07296736362680342,
+          "threshold_validation": 0.09727258748127422,
+          "validation_fpr": 0.00995732574679943,
+          "test": {
+            "recall": 0.03773584905660377,
+            "fpr": 0.004293073840870063,
+            "precision": 0.21052631578947367,
+            "tp": 4,
+            "fp": 15,
+            "tn": 3479,
+            "fn": 102
+          }
+        },
+        "hgb_tabular": {
+          "test_ap": 0.0645300724589576,
+          "threshold_validation": 0.12991067530472963,
+          "validation_fpr": 0.009672830725462305,
+          "test": {
+            "recall": 0.0,
+            "fpr": 0.0,
+            "precision": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "tn": 3494,
+            "fn": 106
+          }
+        },
+        "logistic_graph": {
+          "test_ap": 0.09553675119489805,
+          "threshold_validation": 0.14312007060673676,
+          "validation_fpr": 0.00995732574679943,
+          "test": {
+            "recall": 0.07547169811320754,
+            "fpr": 0.013451631368059531,
+            "precision": 0.14545454545454545,
+            "tp": 8,
+            "fp": 47,
+            "tn": 3447,
+            "fn": 98
+          }
+        },
+        "hgb_graph": {
+          "test_ap": 0.06979638561882438,
+          "threshold_validation": 0.1562007502326891,
+          "validation_fpr": 0.00995732574679943,
+          "test": {
+            "recall": 0.02830188679245283,
+            "fpr": 0.014310246136233544,
+            "precision": 0.05660377358490566,
+            "tp": 3,
+            "fp": 50,
+            "tn": 3444,
+            "fn": 103
+          }
+        },
+        "hgb_graph_no_device": {
+          "test_ap": 0.05157356866804374,
+          "threshold_validation": 0.13235783512866975,
+          "validation_fpr": 0.00995732574679943,
+          "test": {
+            "recall": 0.03773584905660377,
+            "fpr": 0.012593016599885518,
+            "precision": 0.08333333333333333,
+            "tp": 4,
+            "fp": 44,
+            "tn": 3450,
+            "fn": 102
+          }
+        }
+      },
+      "latency": {
+        "observations": 400,
+        "p50_ms": 0.279208,
+        "p95_ms": 0.30705865,
+        "p99_ms": 0.33616841999999997,
+        "boundary": "local graph snapshot + one model score + one history update; excludes network, I/O, XAI"
+      },
+      "explanation": {
+        "row": 21305,
+        "score": 0.17569746748950607,
+        "score_device_history_zeroed": 0.09949614335593569,
+        "prior_device_count": 72,
+        "prior_device_distinct_cards": 64,
+        "caveat": "one example, feature perturbation; not causal or GNNExplainer"
+      }
+    },
+    {
+      "seed": 84,
+      "n": 24000,
+      "splits": {
+        "train": {
+          "n": 16800,
+          "frauds": 425,
+          "prevalence": 0.025297619047619048
+        },
+        "validation": {
+          "n": 3600,
+          "frauds": 97,
+          "prevalence": 0.026944444444444444
+        },
+        "test": {
+          "n": 3600,
+          "frauds": 92,
+          "prevalence": 0.025555555555555557
+        }
+      },
+      "models": {
+        "logistic_tabular": {
+          "test_ap": 0.03668104060342424,
+          "threshold_validation": 0.07154591187354689,
+          "validation_fpr": 0.009991435912075365,
+          "test": {
+            "recall": 0.010869565217391304,
+            "fpr": 0.008836944127708095,
+            "precision": 0.03125,
+            "tp": 1,
+            "fp": 31,
+            "tn": 3477,
+            "fn": 91
+          }
+        },
+        "hgb_tabular": {
+          "test_ap": 0.034060166965188286,
+          "threshold_validation": 0.09518631201388629,
+          "validation_fpr": 0.008849557522123894,
+          "test": {
+            "recall": 0.0,
+            "fpr": 0.00855188141391106,
+            "precision": 0.0,
+            "tp": 0,
+            "fp": 30,
+            "tn": 3478,
+            "fn": 92
+          }
+        },
+        "logistic_graph": {
+          "test_ap": 0.06724486746485835,
+          "threshold_validation": 0.11545934959771112,
+          "validation_fpr": 0.009991435912075365,
+          "test": {
+            "recall": 0.14130434782608695,
+            "fpr": 0.02765108323831243,
+            "precision": 0.11818181818181818,
+            "tp": 13,
+            "fp": 97,
+            "tn": 3411,
+            "fn": 79
+          }
+        },
+        "hgb_graph": {
+          "test_ap": 0.054149327347945725,
+          "threshold_validation": 0.09362655805159824,
+          "validation_fpr": 0.009991435912075365,
+          "test": {
+            "recall": 0.08695652173913043,
+            "fpr": 0.01767388825541619,
+            "precision": 0.11428571428571428,
+            "tp": 8,
+            "fp": 62,
+            "tn": 3446,
+            "fn": 84
+          }
+        },
+        "hgb_graph_no_device": {
+          "test_ap": 0.03455060035510098,
+          "threshold_validation": 0.09372157735026877,
+          "validation_fpr": 0.009991435912075365,
+          "test": {
+            "recall": 0.021739130434782608,
+            "fpr": 0.011117445838084378,
+            "precision": 0.04878048780487805,
+            "tp": 2,
+            "fp": 39,
+            "tn": 3469,
+            "fn": 90
+          }
+        }
+      },
+      "latency": {
+        "observations": 400,
+        "p50_ms": 0.305021,
+        "p95_ms": 0.38769519999999996,
+        "p99_ms": 0.47080309,
+        "boundary": "local graph snapshot + one model score + one history update; excludes network, I/O, XAI"
+      },
+      "explanation": {
+        "row": 20836,
+        "score": 0.1083699142701333,
+        "score_device_history_zeroed": 0.0197348739976473,
+        "prior_device_count": 79,
+        "prior_device_distinct_cards": 71,
+        "caveat": "one example, feature perturbation; not causal or GNNExplainer"
+      }
+    }
+  ],
+  "aggregate": {
+    "logistic_tabular": {
+      "ap": {
+        "mean": 0.058439024023574655,
+        "sd": 0.019193100894043143
+      },
+      "recall": {
+        "mean": 0.03270345492301486,
+        "sd": 0.019803206607140852
+      },
+      "fpr": {
+        "mean": 0.007806223956564254,
+        "sd": 0.003127863986509416
+      },
+      "precision": {
+        "mean": 0.12124251176722294,
+        "sd": 0.08964025909580253
+      }
+    },
+    "hgb_tabular": {
+      "ap": {
+        "mean": 0.05088001140188607,
+        "sd": 0.01548029167054434
+      },
+      "recall": {
+        "mean": 0.03300330033003301,
+        "sd": 0.05716339298907186
+      },
+      "fpr": {
+        "mean": 0.009804995052612633,
+        "sd": 0.010487849865491422
+      },
+      "precision": {
+        "mean": 0.040160642570281124,
+        "sd": 0.06956027339634045
+      }
+    },
+    "logistic_graph": {
+      "ap": {
+        "mean": 0.08272694625127243,
+        "sd": 0.014333996542020647
+      },
+      "recall": {
+        "mean": 0.10856231234280113,
+        "sd": 0.0329177091002921
+      },
+      "fpr": {
+        "mean": 0.018940497133247164,
+        "sd": 0.007628284198638187
+      },
+      "precision": {
+        "mean": 0.14343434343434341,
+        "sd": 0.024305473566698915
+      }
+    },
+    "hgb_graph": {
+      "ap": {
+        "mean": 0.06458695164862854,
+        "sd": 0.00903925266445829
+      },
+      "recall": {
+        "mean": 0.06152177974155086,
+        "sd": 0.030092324298489306
+      },
+      "fpr": {
+        "mean": 0.01494831725601433,
+        "sd": 0.002469162588216576
+      },
+      "precision": {
+        "mean": 0.10183495749533485,
+        "sd": 0.04046873944642421
+      }
+    },
+    "hgb_graph_no_device": {
+      "ap": {
+        "mean": 0.04454806261492542,
+        "sd": 0.008892117594633892
+      },
+      "recall": {
+        "mean": 0.02312532319679876,
+        "sd": 0.013969108456783683
+      },
+      "fpr": {
+        "mean": 0.009427732501710648,
+        "sd": 0.004268791085937062
+      },
+      "precision": {
+        "mean": 0.0636457835166587,
+        "sd": 0.01777400867889538
+      }
+    }
+  },
+  "paired_ap_difference_graph_hgb_minus_tabular_hgb": {
+    "mean": 0.01370694024674248,
+    "sd": 0.007622793407262404
+  }
+}

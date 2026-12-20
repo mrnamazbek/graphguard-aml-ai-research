@@ -1,0 +1,150 @@
+table DimDate
+	lineageTag: 69adf39a-1264-58b1-b4fa-92561d237f60
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 147eb341-cb84-5f06-b8e2-5e9cba47d5d3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		formatString: 0
+		lineageTag: 9f4779b2-7bf1-5f87-9244-0d6dfa0914bd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DateKey]
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		formatString: 0
+		lineageTag: 79162674-0f88-59c0-b6ee-89f7e508ba09
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		lineageTag: 8f164837-8fe5-575c-a66e-56e9cf6f2d03
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+		sortByColumn: QuarterNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterNumber
+		isHidden
+		formatString: 0
+		lineageTag: 12960dc4-8b43-535d-a3ed-3cb3b1a1d65c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [QuarterNumber]
+
+		annotation SummarizationSetBy = User
+
+	column MonthNumber
+		isHidden
+		formatString: 0
+		lineageTag: 46a88c2c-ab76-5d37-aff9-e792461ae65d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNumber]
+
+		annotation SummarizationSetBy = User
+
+	column MonthName
+		lineageTag: b7e3f60c-e0a6-55cd-ad00-9836d1f9a984
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthName]
+		sortByColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShort
+		lineageTag: 943bfe5d-d8d5-5c6d-8070-f9c997ff650d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthShort]
+		sortByColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		lineageTag: 47fd7939-c4f8-517a-a0eb-38776421f943
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonth]
+		sortByColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthSort
+		isHidden
+		formatString: 0
+		lineageTag: e44cf259-b1f8-5702-aef5-deeb02d697bd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonthSort]
+
+		annotation SummarizationSetBy = User
+
+	column DayName
+		lineageTag: c91cb9c0-8d84-524a-a52c-f070c3ea05c7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayName]
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		lineageTag: 23d4157b-6d0b-527a-a266-8769a4bc60c8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IsWeekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Calendar Hierarchy'
+		lineageTag: fcb82aee-2cc8-5565-b8db-8541968e2bcb
+
+		level Year
+			lineageTag: 2f9656e3-e33c-5589-8672-7bf3e7b8f258
+			column: Year
+
+		level Quarter
+			lineageTag: 3d5e25bd-727e-5539-aade-0a765d37f5d9
+			column: Quarter
+
+		level Month
+			lineageTag: 329d8507-3d05-5340-9893-69d81ab2ccba
+			column: MonthName
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				VAR BaseDates = CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2026, 12, 31 ) )
+				RETURN
+				ADDCOLUMNS (
+				    BaseDates,
+				    "DateKey", YEAR ( [Date] ) * 10000 + MONTH ( [Date] ) * 100 + DAY ( [Date] ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "QuarterNumber", QUARTER ( [Date] ),
+				    "MonthNumber", MONTH ( [Date] ),
+				    "MonthName", FORMAT ( [Date], "MMMM" ),
+				    "MonthShort", FORMAT ( [Date], "MMM" ),
+				    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+				    "YearMonthSort", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "DayName", FORMAT ( [Date], "dddd" ),
+				    "IsWeekend", IF ( WEEKDAY ( [Date], 2 ) >= 6, "Weekend", "Weekday" )
+				)
+
+	annotation PBI_Id = 96314f3fd339548ab44a216b9c4a913d

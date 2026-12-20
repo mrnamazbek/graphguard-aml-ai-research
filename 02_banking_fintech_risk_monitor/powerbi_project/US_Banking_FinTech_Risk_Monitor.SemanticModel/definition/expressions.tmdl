@@ -1,0 +1,6 @@
+expression DataFolderPath = "C:\CFPB_Risk_Monitor" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bf159b38-84f6-592f-9209-d060b7bfad96
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text

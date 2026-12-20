@@ -1,0 +1,29 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Raw datasets, local lakehouse binaries & large artifacts
+*.csv
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.pbix
+*.zip
+*.tar.gz
+raw/
+parquet/
+demo_run/
+
+# Secrets & local environment
+.env
+.env.*
+kaggle.json
+
+# OS artifacts
+.DS_Store
+Thumbs.db

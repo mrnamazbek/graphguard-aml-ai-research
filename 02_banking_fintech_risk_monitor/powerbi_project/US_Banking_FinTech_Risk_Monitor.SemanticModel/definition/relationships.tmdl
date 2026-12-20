@@ -1,0 +1,20 @@
+relationship 5784eb44-9c43-52dd-94de-9b274ac374ca
+	fromColumn: FactComplaints.DateReceivedKey
+	toColumn: DimDate.DateKey
+
+relationship fa241014-10ca-50c5-9ad0-fcced33ed013
+	isActive: false
+	fromColumn: FactComplaints.DateSentKey
+	toColumn: DimDate.DateKey
+
+relationship 496c1923-b3ee-5712-9733-2991840f4873
+	fromColumn: FactComplaints.Company
+	toColumn: DimCompany.CompanyRaw
+
+relationship 568d03d4-5f4a-5261-ab2b-4173c16b6020
+	fromColumn: FactComplaints.Product
+	toColumn: DimProduct.ProductRaw
+
+relationship 624132fb-1bcd-5c1e-a6fa-44f60a5439fb
+	fromColumn: FactComplaints.StateCode
+	toColumn: DimState.StateCode

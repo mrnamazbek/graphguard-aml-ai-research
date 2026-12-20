@@ -1,0 +1,57 @@
+table DimCompany
+	lineageTag: 861f2539-1491-5d75-a0a4-b716d6213b26
+
+	column CompanyRaw
+		dataType: string
+		isHidden
+		lineageTag: 62d28cae-3f93-5812-8a4d-1718b1469131
+		summarizeBy: none
+		sourceColumn: CompanyRaw
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyName
+		dataType: string
+		lineageTag: 7e284810-9e2b-5d5b-a626-0ea0a63326c9
+		summarizeBy: none
+		sourceColumn: CompanyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column InstitutionType
+		dataType: string
+		lineageTag: 51a7d6f8-6bee-50f5-a830-e0e60b572c11
+		summarizeBy: none
+		sourceColumn: InstitutionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeerGroup
+		dataType: string
+		lineageTag: 1613f4db-80ef-53c4-ba91-3af900ff44a4
+		summarizeBy: none
+		sourceColumn: PeerGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column HQState
+		dataType: string
+		lineageTag: 79d4f937-e97a-5d68-93b4-ba785082178e
+		summarizeBy: none
+		sourceColumn: HQState
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCompany = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\data\dim_companies_reference.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"CompanyRaw", type text}, {"CompanyName", type text}, {"InstitutionType", type text}, {"PeerGroup", type text}, {"HQState", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

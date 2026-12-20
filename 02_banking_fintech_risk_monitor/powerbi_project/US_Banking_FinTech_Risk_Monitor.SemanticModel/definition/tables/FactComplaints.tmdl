@@ -1,0 +1,211 @@
+table FactComplaints
+	lineageTag: 3bc6c9e1-812d-5ca3-8b0c-8fa2bf0d31d8
+
+	column ComplaintID
+		dataType: int64
+		formatString: 0
+		lineageTag: 734a2ab0-ee54-5850-8497-655facd651a9
+		summarizeBy: none
+		sourceColumn: ComplaintID
+
+		annotation SummarizationSetBy = User
+
+	column DateReceivedKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b7d55a1a-a7e9-5137-8517-570161a63465
+		summarizeBy: none
+		sourceColumn: DateReceivedKey
+
+		annotation SummarizationSetBy = User
+
+	column DateSentKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 525405bb-ece5-5812-9f21-70018cc8573b
+		summarizeBy: none
+		sourceColumn: DateSentKey
+
+		annotation SummarizationSetBy = User
+
+	column Company
+		dataType: string
+		isHidden
+		lineageTag: 7be5894a-2c8d-5676-a18f-ec3d1792c8ee
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		isHidden
+		lineageTag: 6061fff0-378f-524e-aed3-54c952d4a041
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubProduct
+		dataType: string
+		lineageTag: 7013b579-2f34-5dd9-ab3c-52e4b478e76e
+		summarizeBy: none
+		sourceColumn: SubProduct
+
+		annotation SummarizationSetBy = Automatic
+
+	column Issue
+		dataType: string
+		lineageTag: 8c38cd57-0555-5989-a5ae-0bd86dbba1d7
+		summarizeBy: none
+		sourceColumn: Issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubIssue
+		dataType: string
+		lineageTag: a26a6af4-2654-5a6c-9a10-32c7f349ab56
+		summarizeBy: none
+		sourceColumn: SubIssue
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateCode
+		dataType: string
+		isHidden
+		lineageTag: 316716fa-bdf4-5dcb-b2f6-76e386f70d88
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConsumerTag
+		dataType: string
+		lineageTag: 96e77238-14f2-5eb6-9d88-f86a1b502a98
+		summarizeBy: none
+		sourceColumn: ConsumerTag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubmittedVia
+		dataType: string
+		lineageTag: 3c3d574d-fcf7-5731-af68-78cecbcb0039
+		summarizeBy: none
+		sourceColumn: SubmittedVia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		dataType: string
+		lineageTag: 592c848c-1134-54e5-9628-6739cf218528
+		summarizeBy: none
+		sourceColumn: Outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column TimelyResponse
+		dataType: string
+		lineageTag: 80b33db9-4d89-5518-94b0-98f8ba81245f
+		summarizeBy: none
+		sourceColumn: TimelyResponse
+
+		annotation SummarizationSetBy = Automatic
+
+	column FraudCategory
+		dataType: string
+		lineageTag: 8340492e-191f-55fb-86c6-621c4c2935fe
+		summarizeBy: none
+		sourceColumn: FraudCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column DispatchLagDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 04b0280b-6d0a-5ae6-82cc-971479360b86
+		summarizeBy: none
+		sourceColumn: DispatchLagDays
+
+		annotation SummarizationSetBy = User
+
+	column IsTimelyFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 92f8cc55-6660-5a85-af4a-e44699ea0817
+		summarizeBy: none
+		sourceColumn: IsTimelyFlag
+
+		annotation SummarizationSetBy = User
+
+	column IsMonetaryReliefFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 23787300-bfc0-578f-870d-8a15640e4eb0
+		summarizeBy: none
+		sourceColumn: IsMonetaryReliefFlag
+
+		annotation SummarizationSetBy = User
+
+	column IsNonMonetaryReliefFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d112873f-e950-5823-91eb-3b08c9536280
+		summarizeBy: none
+		sourceColumn: IsNonMonetaryReliefFlag
+
+		annotation SummarizationSetBy = User
+
+	column IsFraudFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bad9d504-c2b6-5ce2-9d8f-6b7450b4e3f5
+		summarizeBy: none
+		sourceColumn: IsFraudFlag
+
+		annotation SummarizationSetBy = User
+
+	column IsVulnerableFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 485e0fee-486f-53a8-b853-4266c0b5ea78
+		summarizeBy: none
+		sourceColumn: IsVulnerableFlag
+
+		annotation SummarizationSetBy = User
+
+	partition FactComplaints = m
+		mode: import
+		source =
+				let
+				    ValidStates = {"AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","PR"},
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\data\cfpb_raw_complaints_2023_2026.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Parsed Dates" = Table.AddColumn(#"Promoted Headers", "DateReceived", each Date.FromText(Text.Start([Date received], 10), "en-US"), type date),
+				    #"Parsed Sent Date" = Table.AddColumn(#"Parsed Dates", "DateSent", each Date.FromText(Text.Start([Date sent to company], 10), "en-US"), type date),
+				    #"Added DateReceivedKey" = Table.AddColumn(#"Parsed Sent Date", "DateReceivedKey", each Date.Year([DateReceived]) * 10000 + Date.Month([DateReceived]) * 100 + Date.Day([DateReceived]), Int64.Type),
+				    #"Added DateSentKey" = Table.AddColumn(#"Added DateReceivedKey", "DateSentKey", each Date.Year([DateSent]) * 10000 + Date.Month([DateSent]) * 100 + Date.Day([DateSent]), Int64.Type),
+				    #"Added DispatchLagDays" = Table.AddColumn(#"Added DateSentKey", "DispatchLagDays", each List.Max({0, Duration.Days([DateSent] - [DateReceived])}), Int64.Type),
+				    #"Cleaned StateCode" = Table.AddColumn(#"Added DispatchLagDays", "StateCode", each if List.Contains(ValidStates, [State]) then [State] else "OTHER", type text),
+				    #"Cleaned ConsumerTag" = Table.AddColumn(#"Cleaned StateCode", "ConsumerTag", each if [Tags] = null or [Tags] = "" or [Tags] = "None" then "Standard Consumer" else [Tags], type text),
+				    #"Added FraudFlag" = Table.AddColumn(#"Cleaned ConsumerTag", "IsFraudFlag", each let t = Text.Lower(Text.Combine({[Issue] ?? "", [#"Sub-issue"] ?? ""}, " ")) in if Text.Contains(t, "fraud") or Text.Contains(t, "scam") or Text.Contains(t, "unauthorized") or Text.Contains(t, "identity theft") or Text.Contains(t, "not authorized") or Text.Contains(t, "stolen") or Text.Contains(t, "phishing") or Text.Contains(t, "imposter") then 1 else 0, Int64.Type),
+				    #"Added FraudCategory" = Table.AddColumn(#"Added FraudFlag", "FraudCategory", each if [IsFraudFlag] = 1 then "Fraud / Unauthorized" else "Non-Fraud Dispute", type text),
+				    #"Added IsTimelyFlag" = Table.AddColumn(#"Added FraudCategory", "IsTimelyFlag", each if [#"Timely response?"] = "Yes" then 1 else 0, Int64.Type),
+				    #"Added IsMonetaryReliefFlag" = Table.AddColumn(#"Added IsTimelyFlag", "IsMonetaryReliefFlag", each if [#"Company response to consumer"] = "Closed with monetary relief" then 1 else 0, Int64.Type),
+				    #"Added IsNonMonetaryReliefFlag" = Table.AddColumn(#"Added IsMonetaryReliefFlag", "IsNonMonetaryReliefFlag", each if [#"Company response to consumer"] = "Closed with non-monetary relief" then 1 else 0, Int64.Type),
+				    #"Added IsVulnerableFlag" = Table.AddColumn(#"Added IsNonMonetaryReliefFlag", "IsVulnerableFlag", each if [ConsumerTag] <> "Standard Consumer" then 1 else 0, Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added IsVulnerableFlag", {{"Complaint ID", "ComplaintID"}, {"Sub-product", "SubProduct"}, {"Sub-issue", "SubIssue"}, {"Submitted via", "SubmittedVia"}, {"Company response to consumer", "Outcome"}, {"Timely response?", "TimelyResponse"}}),
+				    #"Selected Columns" = Table.SelectColumns(#"Renamed Columns", {"ComplaintID", "DateReceivedKey", "DateSentKey", "Company", "Product", "SubProduct", "Issue", "SubIssue", "StateCode", "ConsumerTag", "SubmittedVia", "Outcome", "TimelyResponse", "FraudCategory", "DispatchLagDays", "IsTimelyFlag", "IsMonetaryReliefFlag", "IsNonMonetaryReliefFlag", "IsFraudFlag", "IsVulnerableFlag"}),
+				    #"Changed Types" = Table.TransformColumnTypes(#"Selected Columns", {{"ComplaintID", Int64.Type}, {"Company", type text}, {"Product", type text}, {"SubProduct", type text}, {"Issue", type text}, {"SubIssue", type text}, {"SubmittedVia", type text}, {"Outcome", type text}, {"TimelyResponse", type text}})
+				in
+				    #"Changed Types"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

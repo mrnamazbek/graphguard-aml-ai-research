@@ -1,0 +1,52 @@
+table DimProduct
+	lineageTag: f009f79a-b527-5161-9254-21b0636c603a
+
+	column ProductRaw
+		dataType: string
+		isHidden
+		lineageTag: 636900ff-e97d-5674-9a7d-9afda7874169
+		summarizeBy: none
+		sourceColumn: ProductRaw
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductShort
+		dataType: string
+		lineageTag: 2f6b96a4-3e22-5b0e-9c2a-9087305f8aed
+		summarizeBy: none
+		sourceColumn: ProductShort
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductGroup
+		dataType: string
+		lineageTag: eb808aa2-59d7-5831-8d49-d871ada0c61b
+		summarizeBy: none
+		sourceColumn: ProductGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 75558729-bef3-508f-9f46-687da302b5d4
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = User
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\data\dim_products_reference.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"ProductRaw", type text}, {"ProductShort", type text}, {"ProductGroup", type text}, {"SortOrder", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

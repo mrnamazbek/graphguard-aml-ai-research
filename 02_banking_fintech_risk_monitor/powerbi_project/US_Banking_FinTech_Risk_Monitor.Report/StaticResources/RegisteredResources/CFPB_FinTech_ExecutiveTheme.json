@@ -1,0 +1,37 @@
+{
+  "name": "CFPB_FinTech_Executive",
+  "dataColors": [
+    "#0F766E",
+    "#D97706",
+    "#DC2626",
+    "#2563EB",
+    "#334155",
+    "#059669",
+    "#7C3AED",
+    "#64748B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#0F766E",
+  "good": "#059669",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F172A"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F172A"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F172A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#334155"
+    }
+  }
+}

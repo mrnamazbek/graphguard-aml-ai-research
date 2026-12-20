@@ -1,0 +1,174 @@
+{
+  "dataset": "Sparkov Credit Card Fraud (Kaggle kartik2112/fraud-detection)",
+  "total_rows": 1852394,
+  "entities": {
+    "cards": 999,
+    "merchants": 693,
+    "categories": 14
+  },
+  "splits": {
+    "train": {
+      "n": 1037340,
+      "frauds": 5968,
+      "prevalence": 0.005753176393467908
+    },
+    "validation": {
+      "n": 259335,
+      "frauds": 1538,
+      "prevalence": 0.005930553145545337
+    },
+    "test": {
+      "n": 555719,
+      "frauds": 2145,
+      "prevalence": 0.0038598644278853163
+    }
+  },
+  "feature_engineering_sec": 0.89,
+  "total_runtime_sec": 26.45,
+  "software": {
+    "python": "3.12.15",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1"
+  },
+  "models": {
+    "logistic_tabular": {
+      "dims": 7,
+      "test_ap": 0.31339331737082016,
+      "val_fpr_at_1pct_thr": 0.00999623734954247,
+      "threshold_1pct": 0.059401120990514755,
+      "test_at_1pct_val_thr": {
+        "recall": 0.6149184149184149,
+        "fpr": 0.009993243902350905,
+        "precision": 0.19252663844694204,
+        "tp": 1319,
+        "fp": 5532,
+        "tn": 548042,
+        "fn": 826
+      },
+      "test_at_05pct_val_thr": {
+        "recall": 0.4512820512820513,
+        "fpr": 0.004763590775578333,
+        "precision": 0.26851595006934814,
+        "tp": 968,
+        "fp": 2637,
+        "tn": 550937,
+        "fn": 1177
+      },
+      "train_eval_sec": 0.55
+    },
+    "logistic_graph": {
+      "dims": 22,
+      "test_ap": 0.4710801180669355,
+      "val_fpr_at_1pct_thr": 0.00999623734954247,
+      "threshold_1pct": 0.041980355978012085,
+      "test_at_1pct_val_thr": {
+        "recall": 0.6461538461538462,
+        "fpr": 0.00993724416247873,
+        "precision": 0.2012487294903441,
+        "tp": 1386,
+        "fp": 5501,
+        "tn": 548073,
+        "fn": 759
+      },
+      "test_at_05pct_val_thr": {
+        "recall": 0.5655011655011655,
+        "fpr": 0.00478526809423853,
+        "precision": 0.3140859658208182,
+        "tp": 1213,
+        "fp": 2649,
+        "tn": 550925,
+        "fn": 932
+      },
+      "train_eval_sec": 0.75
+    },
+    "hgb_tabular": {
+      "dims": 7,
+      "test_ap": 0.7908667953390655,
+      "val_fpr_at_1pct_thr": 0.00999623734954247,
+      "threshold_1pct": 0.027323228198238087,
+      "test_at_1pct_val_thr": {
+        "recall": 0.9230769230769231,
+        "fpr": 0.009781890045413983,
+        "precision": 0.26774847870182555,
+        "tp": 1980,
+        "fp": 5415,
+        "tn": 548159,
+        "fn": 165
+      },
+      "test_at_05pct_val_thr": {
+        "recall": 0.855011655011655,
+        "fpr": 0.004799719640011995,
+        "precision": 0.4083723001558673,
+        "tp": 1834,
+        "fp": 2657,
+        "tn": 550917,
+        "fn": 311
+      },
+      "train_eval_sec": 5.44
+    },
+    "hgb_graph_card_only": {
+      "dims": 13,
+      "test_ap": 0.9028814167603816,
+      "val_fpr_at_1pct_thr": 0.00999623734954247,
+      "threshold_1pct": 0.006287493011279739,
+      "test_at_1pct_val_thr": {
+        "recall": 0.9613053613053613,
+        "fpr": 0.010040211426114666,
+        "precision": 0.2706036745406824,
+        "tp": 2062,
+        "fp": 5558,
+        "tn": 548016,
+        "fn": 83
+      },
+      "test_at_05pct_val_thr": {
+        "recall": 0.937995337995338,
+        "fpr": 0.004862945152770903,
+        "precision": 0.42772108843537415,
+        "tp": 2012,
+        "fp": 2692,
+        "tn": 550882,
+        "fn": 133
+      },
+      "train_eval_sec": 6.14
+    },
+    "hgb_graph": {
+      "dims": 22,
+      "test_ap": 0.910850652650185,
+      "val_fpr_at_1pct_thr": 0.00999623734954247,
+      "threshold_1pct": 0.0068604970160435425,
+      "test_at_1pct_val_thr": {
+        "recall": 0.9617715617715618,
+        "fpr": 0.009892083081936651,
+        "precision": 0.2736437193261706,
+        "tp": 2063,
+        "fp": 5476,
+        "tn": 548098,
+        "fn": 82
+      },
+      "test_at_05pct_val_thr": {
+        "recall": 0.9421911421911422,
+        "fpr": 0.0048647515959925865,
+        "precision": 0.42872295290623674,
+        "tp": 2021,
+        "fp": 2693,
+        "tn": 550881,
+        "fn": 124
+      },
+      "train_eval_sec": 8.17
+    }
+  },
+  "sensitivity_trace": {
+    "test_row_global": 1298442,
+    "full_score": 0.9998153986759588,
+    "graph_zeroed_score": 0.10945177360563758,
+    "threshold_1pct": 0.0068604970160435425,
+    "relative_drop_pct": -89.1
+  },
+  "local_scoring_latency_ms": {
+    "observations": 400,
+    "p50": 3.95,
+    "p95": 8.196,
+    "p99": 12.401
+  }
+}

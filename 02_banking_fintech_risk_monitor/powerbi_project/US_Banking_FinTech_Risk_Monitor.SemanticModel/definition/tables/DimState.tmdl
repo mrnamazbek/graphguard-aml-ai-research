@@ -1,0 +1,68 @@
+table DimState
+	lineageTag: 6906dd2d-d395-5fe1-92c3-52849612acaa
+
+	column StateCode
+		dataType: string
+		lineageTag: 7b47403d-3811-5214-bb7f-f913e853e38d
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateName
+		dataType: string
+		lineageTag: 9ca6b0b0-d47e-53d2-9f7e-d8724c59c067
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: StateName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullLocation
+		dataType: string
+		lineageTag: 22f22def-a985-5c62-96cb-968641badb13
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: FullLocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column CensusRegion
+		dataType: string
+		lineageTag: 9a410283-a026-5d3f-a353-19b85e8fb669
+		summarizeBy: none
+		sourceColumn: CensusRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column CensusDivision
+		dataType: string
+		lineageTag: bb8d5013-0353-5210-8520-a9c7e5c6a74c
+		summarizeBy: none
+		sourceColumn: CensusDivision
+
+		annotation SummarizationSetBy = Automatic
+
+	column Population2024
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6a1813b4-4cd2-533a-9225-42b957e2b96c
+		summarizeBy: none
+		sourceColumn: Population2024
+
+		annotation SummarizationSetBy = User
+
+	partition DimState = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\data\dim_us_states_reference.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"StateCode", type text}, {"StateName", type text}, {"FullLocation", type text}, {"CensusRegion", type text}, {"CensusDivision", type text}, {"Population2024", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

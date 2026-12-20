@@ -1,0 +1,193 @@
+table _Measures
+	lineageTag: f5048904-1e80-54b8-8dfe-adef3f4eddc4
+
+	measure 'Total Complaints' = COUNTROWS ( FactComplaints )
+		formatString: #,0
+		displayFolder: 01. Volume & Growth
+		lineageTag: 63eea003-ed99-53fe-b1fb-ed711c077085
+
+	measure 'Complaints PY' = CALCULATE ( [Total Complaints], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		formatString: #,0
+		displayFolder: 01. Volume & Growth
+		lineageTag: 90952e5b-c793-525f-8ba9-665275343152
+
+	measure 'YoY Change %' = DIVIDE ( [Total Complaints] - [Complaints PY], [Complaints PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01. Volume & Growth
+		lineageTag: 0e4261f9-d942-56cc-a325-94f71620e473
+
+	measure 'Complaints YTD' = TOTALYTD ( [Total Complaints], DimDate[Date] )
+		formatString: #,0
+		displayFolder: 01. Volume & Growth
+		lineageTag: 46c1fb49-66ae-52ee-836b-8d524aa63db1
+
+	measure 'Complaints YTD PY' =
+			VAR MaxDateInData = CALCULATE ( MAX ( DimDate[Date] ), ALLSELECTED ( FactComplaints ) )
+			VAR MaxVisible = MIN ( MAX ( DimDate[Date] ), MaxDateInData )
+			VAR StartOfPY = DATE ( YEAR ( MaxVisible ) - 1, 1, 1 )
+			VAR EndOfPY = EDATE ( MaxVisible, -12 )
+			RETURN
+			CALCULATE ( [Total Complaints], DATESBETWEEN ( DimDate[Date], StartOfPY, EndOfPY ) )
+		formatString: #,0
+		displayFolder: 01. Volume & Growth
+		lineageTag: 431bcfac-9d6b-538a-a6b7-547b1f84df70
+
+	measure 'YTD YoY Growth %' = DIVIDE ( [Complaints YTD] - [Complaints YTD PY], [Complaints YTD PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01. Volume & Growth
+		lineageTag: 5923706a-96ea-5597-93d4-b4822fc608e5
+
+	measure 'Complaints PM' = CALCULATE ( [Total Complaints], DATEADD ( DimDate[Date], -1, MONTH ) )
+		formatString: #,0
+		displayFolder: 01. Volume & Growth
+		lineageTag: e1e130ec-2684-50ef-9e05-d62f6ef7455d
+
+	measure 'MoM Change %' = DIVIDE ( [Total Complaints] - [Complaints PM], [Complaints PM] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01. Volume & Growth
+		lineageTag: 5b4562fe-e94c-5b9d-be47-f358301cf313
+
+	measure '% of Total Complaints' = DIVIDE ( [Total Complaints], CALCULATE ( [Total Complaints], ALLSELECTED ( FactComplaints ) ) )
+		formatString: 0.0%
+		displayFolder: 01. Volume & Growth
+		lineageTag: ff000a6a-ea5c-5e68-8da3-439badf1ad73
+
+	measure 'Active Institutions' = DISTINCTCOUNT ( FactComplaints[Company] )
+		formatString: 0
+		displayFolder: 01. Volume & Growth
+		lineageTag: 4842b487-a870-5b6b-88c8-f839acfef4be
+
+	measure 'Timely Responses' = SUM ( FactComplaints[IsTimelyFlag] )
+		formatString: #,0
+		displayFolder: 02. SLA & Resolution
+		lineageTag: 22da2c8c-c620-57e7-89d2-dc1865957154
+
+	measure 'Late Responses' = [Total Complaints] - [Timely Responses]
+		formatString: #,0
+		displayFolder: 02. SLA & Resolution
+		lineageTag: 34cd5b78-fa66-5412-8203-a833d61d84fc
+
+	measure 'SLA Timely %' = DIVIDE ( [Timely Responses], [Total Complaints] )
+		formatString: 0.00%
+		displayFolder: 02. SLA & Resolution
+		lineageTag: 6060f801-af43-57f2-9af8-eae7dba02d4d
+
+	measure 'Monetary Relief Cases' = SUM ( FactComplaints[IsMonetaryReliefFlag] )
+		formatString: #,0
+		displayFolder: 02. SLA & Resolution
+		lineageTag: e0fec516-5c01-5812-a413-18dc9ee542f5
+
+	measure 'Monetary Relief %' = DIVIDE ( [Monetary Relief Cases], [Total Complaints] )
+		formatString: 0.0%
+		displayFolder: 02. SLA & Resolution
+		lineageTag: 2de0a68c-2a01-5a7a-b83a-9c1e0e52b249
+
+	measure 'Non-Monetary Relief Cases' = SUM ( FactComplaints[IsNonMonetaryReliefFlag] )
+		formatString: #,0
+		displayFolder: 02. SLA & Resolution
+		lineageTag: 08b94904-abc2-5b9b-b456-1eee6e1ce21f
+
+	measure 'Non-Monetary Relief %' = DIVIDE ( [Non-Monetary Relief Cases], [Total Complaints] )
+		formatString: 0.0%
+		displayFolder: 02. SLA & Resolution
+		lineageTag: b69c32fb-b734-5ef4-ae0d-cb4e62a2cd89
+
+	measure 'Total Relief %' = DIVIDE ( [Monetary Relief Cases] + [Non-Monetary Relief Cases], [Total Complaints] )
+		formatString: 0.0%
+		displayFolder: 02. SLA & Resolution
+		lineageTag: fe0fef68-c374-503e-906d-cac209fee97c
+
+	measure 'In Progress Backlog' = CALCULATE ( [Total Complaints], FactComplaints[Outcome] = "In progress" )
+		formatString: #,0
+		displayFolder: 02. SLA & Resolution
+		lineageTag: 41c4f9df-7ca3-56c1-b0ce-2551cbdebc60
+
+	measure 'Avg Dispatch Lag (Days)' = AVERAGE ( FactComplaints[DispatchLagDays] )
+		formatString: 0.00
+		displayFolder: 02. SLA & Resolution
+		lineageTag: adcc2824-2799-5af9-b0d5-92b7dee45af3
+
+	measure 'Fraud Disputes' = SUM ( FactComplaints[IsFraudFlag] )
+		formatString: #,0
+		displayFolder: 03. Fraud & Risk
+		lineageTag: 7dc3e145-1fc3-5bac-b4c6-3e8aa1517a75
+
+	measure 'Fraud Dispute %' = DIVIDE ( [Fraud Disputes], [Total Complaints] )
+		formatString: 0.0%
+		displayFolder: 03. Fraud & Risk
+		lineageTag: 4fe715a3-5127-5b71-9a7f-8d520d3e26ec
+
+	measure 'Vulnerable Consumer Cases' = SUM ( FactComplaints[IsVulnerableFlag] )
+		formatString: #,0
+		displayFolder: 03. Fraud & Risk
+		lineageTag: 28f0e440-3c91-5cea-a504-e3ead669df48
+
+	measure 'Vulnerable Share %' = DIVIDE ( [Vulnerable Consumer Cases], [Total Complaints] )
+		formatString: 0.0%
+		displayFolder: 03. Fraud & Risk
+		lineageTag: 2d885cb3-e323-500a-94c4-3e122c1045f5
+
+	measure 'FinTech Complaints' = CALCULATE ( [Total Complaints], DimCompany[InstitutionType] = "FinTech & P2P" )
+		formatString: #,0
+		displayFolder: 03. Fraud & Risk
+		lineageTag: 53495d57-6c81-5c24-9829-9c56f8f38167
+
+	measure 'Tier-1 Bank Complaints' = CALCULATE ( [Total Complaints], DimCompany[InstitutionType] = "Tier-1 Bank" )
+		formatString: #,0
+		displayFolder: 03. Fraud & Risk
+		lineageTag: 7c73c5db-17d8-5ea8-8fce-d1298e691bcf
+
+	measure 'Company Risk Rank' = IF ( HASONEVALUE ( DimCompany[CompanyName] ), RANKX ( ALLSELECTED ( DimCompany[CompanyName] ), [Total Complaints], , DESC, DENSE ) )
+		formatString: 0
+		displayFolder: 03. Fraud & Risk
+		lineageTag: 5bbe4a46-ca8d-5908-bf99-9651cce71942
+
+	measure 'States Covered' = CALCULATE ( DISTINCTCOUNT ( DimState[StateCode] ), DimState[StateCode] <> "OTHER" )
+		formatString: 0
+		displayFolder: 04. Geographic Risk
+		lineageTag: 9f945c08-7f8d-5a30-b23d-16a01602cef3
+
+	measure 'US Population Covered' = CALCULATE ( SUM ( DimState[Population2024] ), DimState[Population2024] > 0 )
+		formatString: #,0
+		displayFolder: 04. Geographic Risk
+		lineageTag: 9e162a5b-b178-505b-a306-0b92c3206f2a
+
+	measure 'Complaints per 100k' =
+			VAR Pop = [US Population Covered]
+			RETURN
+			IF ( Pop > 0, DIVIDE ( [Total Complaints], Pop / 100000 ) )
+		formatString: 0.0
+		displayFolder: 04. Geographic Risk
+		lineageTag: c28fca18-6d4f-5990-a0e9-132242959445
+
+	measure 'Complaints by Date Sent' = CALCULATE ( [Total Complaints], USERELATIONSHIP ( FactComplaints[DateSentKey], DimDate[DateKey] ) )
+		formatString: #,0
+		displayFolder: 05. Inactive Date & Titles
+		lineageTag: a16d38fb-6c8a-5718-972a-5d28902e9e03
+
+	measure 'Tooltip Company Header' = SELECTEDVALUE ( DimCompany[CompanyName], "Institution Overview" ) & " · " & SELECTEDVALUE ( DimCompany[InstitutionType], "All Peers" )
+		displayFolder: 05. Inactive Date & Titles
+		lineageTag: 12b9bd57-3a88-52b4-84f1-723a4d48361d
+
+	measure 'Tooltip State Header' = SELECTEDVALUE ( DimState[StateName], "US Geographic Overview" ) & " (" & SELECTEDVALUE ( DimState[CensusRegion], "All Regions" ) & ")"
+		displayFolder: 05. Inactive Date & Titles
+		lineageTag: 341e3625-c33b-593d-bdb1-19156bedbc75
+
+	measure 'Drillthrough Header' =
+			VAR Comp = SELECTEDVALUE ( DimCompany[CompanyName] )
+			VAR Prod = SELECTEDVALUE ( DimProduct[ProductShort] )
+			RETURN
+			"Deep-Dive: " & COALESCE ( Comp, Prod, "All Banking & FinTech Institutions" )
+		displayFolder: 05. Inactive Date & Titles
+		lineageTag: 5dea37d8-2720-59e2-9bda-f93bfcad9165
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table

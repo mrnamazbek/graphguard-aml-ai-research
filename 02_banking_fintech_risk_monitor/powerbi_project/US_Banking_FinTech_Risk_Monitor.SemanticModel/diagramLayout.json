@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 420,
+            "y": 240
+          },
+          "nodeIndex": "FactComplaints",
+          "nodeLineageTag": "3bc6c9e1-812d-5ca3-8b0c-8fa2bf0d31d8",
+          "size": {
+            "height": 340,
+            "width": 250
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 60,
+            "y": 240
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "69adf39a-1264-58b1-b4fa-92561d237f60",
+          "size": {
+            "height": 290,
+            "width": 230
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 420,
+            "y": 20
+          },
+          "nodeIndex": "DimCompany",
+          "nodeLineageTag": "861f2539-1491-5d75-a0a4-b716d6213b26",
+          "size": {
+            "height": 170,
+            "width": 250
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 790,
+            "y": 240
+          },
+          "nodeIndex": "DimProduct",
+          "nodeLineageTag": "f009f79a-b527-5161-9254-21b0636c603a",
+          "size": {
+            "height": 160,
+            "width": 230
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 420,
+            "y": 630
+          },
+          "nodeIndex": "DimState",
+          "nodeLineageTag": "6906dd2d-d395-5fe1-92c3-52849612acaa",
+          "size": {
+            "height": 210,
+            "width": 250
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1100,
+            "y": 240
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "f5048904-1e80-54b8-8dfe-adef3f4eddc4",
+          "size": {
+            "height": 340,
+            "width": 240
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "Star Schema",
+      "zoomValue": 85,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Star Schema",
+  "defaultDiagram": "Star Schema"
+}
