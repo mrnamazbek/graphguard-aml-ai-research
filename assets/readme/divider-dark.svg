@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="18" viewBox="0 0 1200 18" role="img" aria-hidden="true">
+  <title>Section Divider</title>
+  <desc>Subtle horizontal gradient section divider.</desc>
+  <defs>
+    <linearGradient id="dd-line" gradientUnits="userSpaceOnUse" x1="40" y1="9" x2="1160" y2="9">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#0D9488" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.95"/>
+      <stop offset="82%" stop-color="#4F46E5" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </linearGradient>
+    <path id="dd-sweep" d="M 140 9 L 1060 9"/>
+  </defs>
+  <rect x="40" y="8" width="1120" height="2" rx="1" fill="url(#dd-line)"/>
+  <circle cx="576" cy="9" r="2.2" fill="#2DD4BF" opacity="0.8"/>
+  <polygon points="600,2.5 606.5,9 600,15.5 593.5,9" fill="#0B1120" stroke="#38BDF8" stroke-width="1.6"/>
+  <circle cx="624" cy="9" r="2.2" fill="#818CF8" opacity="0.8"/>
+  <circle r="2.8" fill="#2DD4BF" opacity="0.9">
+    <animateMotion dur="7s" repeatCount="indefinite" begin="-2.2s"><mpath href="#dd-sweep"/></animateMotion>
+  </circle>
+</svg>

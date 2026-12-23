@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="130" viewBox="0 0 1200 130" role="img" aria-labelledby="fd-title fd-desc">
+  <title id="fd-title">GraphGuard AML and AI Research Portfolio Footer</title>
+  <desc id="fd-desc">Animated wave footer displaying author and institutional attribution.</desc>
+  <defs>
+    <linearGradient id="fd-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F1A2E"/>
+    </linearGradient>
+    <linearGradient id="fd-wg1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="fd-wg2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#0D9488" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="fd-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="50%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <clipPath id="fd-clip">
+      <rect x="2" y="2" width="1196" height="126" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .fd-sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .fd-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .fd-w1 { animation: fd-shift1 18s linear infinite; }
+    .fd-w2 { animation: fd-shift2 13s linear infinite; }
+    @keyframes fd-shift1 {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-600px); }
+    }
+    @keyframes fd-shift2 {
+      0% { transform: translateX(-400px); }
+      100% { transform: translateX(0px); }
+    }
+  </style>
+
+  <g clip-path="url(#fd-clip)">
+    <rect x="2" y="2" width="1196" height="126" fill="url(#fd-bg)"/>
+    <path d="M 0 132 L 0 97.0 L 20 98.8 L 40 100.5 L 60 102.0 L 80 103.3 L 100 104.4 L 120 105.1 L 140 105.5 L 160 105.5 L 180 105.1 L 200 104.4 L 220 103.3 L 240 102.0 L 260 100.5 L 280 98.8 L 300 97.0 L 320 95.2 L 340 93.5 L 360 92.0 L 380 90.7 L 400 89.6 L 420 88.9 L 440 88.5 L 460 88.5 L 480 88.9 L 500 89.6 L 520 90.7 L 540 92.0 L 560 93.5 L 580 95.2 L 600 97.0 L 620 98.8 L 640 100.5 L 660 102.0 L 680 103.3 L 700 104.4 L 720 105.1 L 740 105.5 L 760 105.5 L 780 105.1 L 800 104.4 L 820 103.3 L 840 102.0 L 860 100.5 L 880 98.8 L 900 97.0 L 920 95.2 L 940 93.5 L 960 92.0 L 980 90.7 L 1000 89.6 L 1020 88.9 L 1040 88.5 L 1060 88.5 L 1080 88.9 L 1100 89.6 L 1120 90.7 L 1140 92.0 L 1160 93.5 L 1180 95.2 L 1200 97.0 L 1220 98.8 L 1240 100.5 L 1260 102.0 L 1280 103.3 L 1300 104.4 L 1320 105.1 L 1340 105.5 L 1360 105.5 L 1380 105.1 L 1400 104.4 L 1420 103.3 L 1440 102.0 L 1460 100.5 L 1480 98.8 L 1500 97.0 L 1520 95.2 L 1540 93.5 L 1560 92.0 L 1580 90.7 L 1600 89.6 L 1620 88.9 L 1640 88.5 L 1660 88.5 L 1680 88.9 L 1700 89.6 L 1720 90.7 L 1740 92.0 L 1760 93.5 L 1780 95.2 L 1800 97.0 L 1820 98.8 L 1840 100.5 L 1860 102.0 L 1880 103.3 L 1900 104.4 L 1920 105.1 L 1940 105.5 L 1960 105.5 L 1980 105.1 L 2000 104.4 L 2020 103.3 L 2040 102.0 L 2060 100.5 L 2080 98.8 L 2100 97.0 L 2120 95.2 L 2140 93.5 L 2160 92.0 L 2180 90.7 L 2200 89.6 L 2220 88.9 L 2240 88.5 L 2260 88.5 L 2280 88.9 L 2300 89.6 L 2320 90.7 L 2340 92.0 L 2360 93.5 L 2380 95.2 L 2400 97.0 L 2400 132 Z" fill="url(#fd-wg1)" class="fd-w1"/>
+    <path d="M 0 132 L 0 111.9 L 20 111.9 L 40 111.4 L 60 110.3 L 80 108.8 L 100 107.0 L 120 105.1 L 140 103.3 L 160 101.8 L 180 100.7 L 200 100.1 L 220 100.1 L 240 100.6 L 260 101.7 L 280 103.2 L 300 105.0 L 320 106.9 L 340 108.7 L 360 110.2 L 380 111.3 L 400 111.9 L 420 111.9 L 440 111.4 L 460 110.3 L 480 108.8 L 500 107.0 L 520 105.1 L 540 103.3 L 560 101.8 L 580 100.7 L 600 100.1 L 620 100.1 L 640 100.6 L 660 101.7 L 680 103.2 L 700 105.0 L 720 106.9 L 740 108.7 L 760 110.2 L 780 111.3 L 800 111.9 L 820 111.9 L 840 111.4 L 860 110.3 L 880 108.8 L 900 107.0 L 920 105.1 L 940 103.3 L 960 101.8 L 980 100.7 L 1000 100.1 L 1020 100.1 L 1040 100.6 L 1060 101.7 L 1080 103.2 L 1100 105.0 L 1120 106.9 L 1140 108.7 L 1160 110.2 L 1180 111.3 L 1200 111.9 L 1220 111.9 L 1240 111.4 L 1260 110.3 L 1280 108.8 L 1300 107.0 L 1320 105.1 L 1340 103.3 L 1360 101.8 L 1380 100.7 L 1400 100.1 L 1420 100.1 L 1440 100.6 L 1460 101.7 L 1480 103.2 L 1500 105.0 L 1520 106.9 L 1540 108.7 L 1560 110.2 L 1580 111.3 L 1600 111.9 L 1620 111.9 L 1640 111.4 L 1660 110.3 L 1680 108.8 L 1700 107.0 L 1720 105.1 L 1740 103.3 L 1760 101.8 L 1780 100.7 L 1800 100.1 L 1820 100.1 L 1840 100.6 L 1860 101.7 L 1880 103.2 L 1900 105.0 L 1920 106.9 L 1940 108.7 L 1960 110.2 L 1980 111.3 L 2000 111.9 L 2020 111.9 L 2040 111.4 L 2060 110.3 L 2080 108.8 L 2100 107.0 L 2120 105.1 L 2140 103.3 L 2160 101.8 L 2180 100.7 L 2200 100.1 L 2220 100.1 L 2240 100.6 L 2260 101.7 L 2280 103.2 L 2300 105.0 L 2320 106.9 L 2340 108.7 L 2360 110.2 L 2380 111.3 L 2400 111.9 L 2400 132 Z" fill="url(#fd-wg2)" class="fd-w2"/>
+    <rect x="2" y="2" width="1196" height="3.5" fill="url(#fd-top)"/>
+  </g>
+  <rect x="2" y="2" width="1196" height="126" rx="16" fill="none" stroke="#1E293B" stroke-width="1.4"/>
+
+  <text x="600" y="48" text-anchor="middle" class="fd-sans" font-size="19" font-weight="800" letter-spacing="-0.2" fill="#F8FAFC">GraphGuard AML &amp; AI Research Portfolio</text>
+  <text x="600" y="72" text-anchor="middle" class="fd-mono" font-size="11.2" font-weight="600" fill="#CBD5E1">Namazbek Bekzhanov · MSc CSDA, KBTU · Causal Graph AI · Data Engineering · Financial Security</text>
+</svg>

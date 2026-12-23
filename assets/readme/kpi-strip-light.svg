@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="126" viewBox="0 0 1200 126" role="img" aria-labelledby="kl-title kl-desc">
+  <title id="kl-title">GraphGuard v2 Verified Telemetry KPI Strip</title>
+  <desc id="kl-desc">Five headline metrics: 14.16M events benchmarked, 5.25x IBM AML AP lift, -84% missed frauds on Sparkov at 0.5% FPR, 1.42M rows/sec peak causal feature speed, and 21/21 causality and XAI tests passing.</desc>
+  <defs>
+    <clipPath id="kl-c0"><rect x="3" y="8" width="226" height="110" rx="12"/></clipPath>
+    <clipPath id="kl-c1"><rect x="245" y="8" width="226" height="110" rx="12"/></clipPath>
+    <clipPath id="kl-c2"><rect x="487" y="8" width="226" height="110" rx="12"/></clipPath>
+    <clipPath id="kl-c3"><rect x="729" y="8" width="226" height="110" rx="12"/></clipPath>
+    <clipPath id="kl-c4"><rect x="971" y="8" width="226" height="110" rx="12"/></clipPath>
+  </defs>
+  <style>
+    .kl-sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .kl-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .kl-p0 { animation: kl-pulse 2.6s ease-in-out infinite; }
+    .kl-p1 { animation: kl-pulse 2.6s ease-in-out -1.3s infinite; }
+    @keyframes kl-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+  </style>
+  <g clip-path="url(#kl-c0)">
+    <rect x="3" y="8" width="226" height="110" fill="#FFFFFF"/>
+    <rect x="3" y="8" width="226" height="4" fill="#0D9488"/>
+  </g>
+  <rect x="3" y="8" width="226" height="110" rx="12" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  <circle cx="213" cy="28" r="3.2" fill="#0D9488" class="kl-p0"/>
+  <text x="116" y="57" text-anchor="middle" class="kl-sans" font-size="30" font-weight="800" letter-spacing="-0.6" fill="#0F766E">14.16M</text>
+  <text x="116" y="80" text-anchor="middle" class="kl-sans" font-size="10.2" font-weight="700" letter-spacing="0.8" fill="#0F172A">EVENTS BENCHMARKED</text>
+  <text x="116" y="100" text-anchor="middle" class="kl-mono" font-size="10" fill="#475569">6 Domains · 3 Origin Tiers</text>
+  <g clip-path="url(#kl-c1)">
+    <rect x="245" y="8" width="226" height="110" fill="#FFFFFF"/>
+    <rect x="245" y="8" width="226" height="4" fill="#10B981"/>
+  </g>
+  <rect x="245" y="8" width="226" height="110" rx="12" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  <circle cx="455" cy="28" r="3.2" fill="#10B981" class="kl-p1"/>
+  <text x="358" y="57" text-anchor="middle" class="kl-sans" font-size="30" font-weight="800" letter-spacing="-0.6" fill="#047857">5.25x</text>
+  <text x="358" y="80" text-anchor="middle" class="kl-sans" font-size="10.2" font-weight="700" letter-spacing="0.8" fill="#0F172A">MULTI-BANK AML LIFT</text>
+  <text x="358" y="100" text-anchor="middle" class="kl-mono" font-size="10" fill="#475569">IBM AML AP 0.145 → 0.761</text>
+  <g clip-path="url(#kl-c2)">
+    <rect x="487" y="8" width="226" height="110" fill="#FFFFFF"/>
+    <rect x="487" y="8" width="226" height="4" fill="#0284C7"/>
+  </g>
+  <rect x="487" y="8" width="226" height="110" rx="12" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  <circle cx="697" cy="28" r="3.2" fill="#0284C7" class="kl-p0"/>
+  <text x="600" y="57" text-anchor="middle" class="kl-sans" font-size="30" font-weight="800" letter-spacing="-0.6" fill="#0369A1">-84%</text>
+  <text x="600" y="80" text-anchor="middle" class="kl-sans" font-size="10.2" font-weight="700" letter-spacing="0.8" fill="#0F172A">MISSED FRAUDS @ 0.5%</text>
+  <text x="600" y="100" text-anchor="middle" class="kl-mono" font-size="10" fill="#475569">Sparkov FN 328 → 54</text>
+  <g clip-path="url(#kl-c3)">
+    <rect x="729" y="8" width="226" height="110" fill="#FFFFFF"/>
+    <rect x="729" y="8" width="226" height="4" fill="#4F46E5"/>
+  </g>
+  <rect x="729" y="8" width="226" height="110" rx="12" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  <circle cx="939" cy="28" r="3.2" fill="#4F46E5" class="kl-p1"/>
+  <text x="842" y="57" text-anchor="middle" class="kl-sans" font-size="30" font-weight="800" letter-spacing="-0.6" fill="#4338CA">1.42M/s</text>
+  <text x="842" y="80" text-anchor="middle" class="kl-sans" font-size="10.2" font-weight="700" letter-spacing="0.8" fill="#0F172A">PEAK CAUSAL FE SPEED</text>
+  <text x="842" y="100" text-anchor="middle" class="kl-mono" font-size="10" fill="#475569">O(N log N) · Zero Leakage</text>
+  <g clip-path="url(#kl-c4)">
+    <rect x="971" y="8" width="226" height="110" fill="#FFFFFF"/>
+    <rect x="971" y="8" width="226" height="4" fill="#D97706"/>
+  </g>
+  <rect x="971" y="8" width="226" height="110" rx="12" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  <circle cx="1181" cy="28" r="3.2" fill="#D97706" class="kl-p0"/>
+  <text x="1084" y="57" text-anchor="middle" class="kl-sans" font-size="30" font-weight="800" letter-spacing="-0.6" fill="#B45309">21 / 21</text>
+  <text x="1084" y="80" text-anchor="middle" class="kl-sans" font-size="10.2" font-weight="700" letter-spacing="0.8" fill="#0F172A">CAUSALITY &amp; XAI TESTS</text>
+  <text x="1084" y="100" text-anchor="middle" class="kl-mono" font-size="10" fill="#475569">atol=0 · rtol=0 Verified</text>
+</svg>
